@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.ehcache.org/v3"
+        xmlns:jsr107="http://www.ehcache.org/v3/jsr107">
+    <service>
+        <jsr107:defaults enable-statistics="true" default-template="default"/>
+    </service>
+    <cache alias="com.shobakaBarabaka.infSys3.model.Ring" uses-template="reference"/>
+    <cache alias="com.shobakaBarabaka.infSys3.model.MagicCity" uses-template="reference"/>
+    <cache alias="com.shobakaBarabaka.infSys3.model.BookCreature" uses-template="creature"/>
+    <cache-template name="default">
+        <expiry><ttl unit="minutes">10</ttl></expiry>
+        <resources>
+            <heap unit="entries">200</heap>
+        </resources>
+    </cache-template>
+    <cache-template name="reference">
+        <expiry><ttl unit="minutes">30</ttl></expiry>
+        <resources>
+            <heap unit="entries">500</heap>
+        </resources>
+    </cache-template>
+    <cache-template name="creature">
+        <expiry><ttl unit="minutes">10</ttl></expiry>
+        <resources>
+            <heap unit="entries">500</heap>
+            <offheap unit="MB">16</offheap>
+        </resources>
+    </cache-template>
+</config>

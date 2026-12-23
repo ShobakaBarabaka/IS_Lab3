@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://pg:5432/studs
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 0
+    clean-disabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+app:
+  admin:
+    username: admin
+    password: ${APP_ADMIN_PASSWORD:admin}

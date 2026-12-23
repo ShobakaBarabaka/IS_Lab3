@@ -1,0 +1,66 @@
+spring:
+  transaction:
+    jta:
+      allow-custom-isolation-levels: 'true'
+  application:
+    name: is3
+  datasource:
+    url: jdbc:postgresql://localhost:5433/is1
+    username: postgres
+    password: postgres
+    hikari:
+      pool-name: is3-pool
+      maximum-pool-size: 10
+      minimum-idle: 3
+      connection-timeout: 5000
+      validation-timeout: 3000
+      idle-timeout: 300000
+      max-lifetime: 1500000
+      keepalive-time: 120000
+      leak-detection-threshold: 20000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        cache:
+          use_second_level_cache: true
+          use_query_cache: false
+          region:
+            factory_class: jcache
+        javax:
+          cache:
+            provider: org.ehcache.jsr107.EhcacheCachingProvider
+            uri: ehcache.xml
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+app:
+  admin:
+    username: admin
+    password: ${APP_ADMIN_PASSWORD:admin}
+  cache-stats:
+    enabled: false
+  storage:
+    endpoint: http://localhost:8333
+    region: us-east-1
+    bucket: is3-imports
+    access-key: is3access
+    secret-key: is3secretkey
+    path-style: true
+    connect-timeout-ms: 2000
+    call-timeout-ms: 8000
+  fault:
+    enabled: true
+    point: NONE
+  import:
+    recovery:
+      interval-ms: 15000
+      initial-delay-ms: 20000
+      commit-grace-ms: 10000
+      orphan-grace-ms: 60000
+      stuck-timeout-ms: 120000
